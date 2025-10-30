@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Candyland Carnival</title>
+  <style>
+    :root {
+      --pink: #ffb6c1;
+      --mint: #aaf0d1;
+      --peach: #ffd6a5;
+      --lavender: #cdb4db;
+      --cream: #fff0f6;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    html, body {height:100%;margin:0;overflow:hidden;}
+    body {
+      background:linear-gradient(180deg, var(--cream), var(--peach));
+      display:flex;align-items:center;justify-content:center;color:#333;
+    }
+
+    .candyland {
+      position:relative;
+      background:rgba(255,255,255,0.7);
+      border-radius:30px;
+      backdrop-filter:blur(8px);
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      width:90%;max-width:950px;text-align:center;padding:2.5rem;
+    }
+
+    h1 {font-size:2.2rem;margin-bottom:.5rem;color:#e75480;}
+    p.lead {color:#5a5a5a;margin-bottom:1.5rem;}
+    .btn {
+      background:linear-gradient(90deg,var(--mint),var(--lavender));
+      color:#333;padding:.7rem 1.2rem;border-radius:14px;
+      text-decoration:none;font-weight:600;transition:transform .3s;
+    }
+    .btn:hover {transform:scale(1.05);}
+
+    /* Lollipops */
+    .lollipop {
+      position:absolute;width:80px;height:80px;border-radius:50%;
+      background:conic-gradient(var(--pink), var(--peach), var(--mint), var(--lavender), var(--pink));
+      border:4px solid #fff;animation:spin 6s linear infinite;
+    }
+    .lollipop::after {
+      content:'';position:absolute;bottom:-60px;left:38px;width:6px;height:60px;background:#fff;border-radius:3px;
+    }
+    .lollipop.one {top:25%;left:10%;animation-delay:0s;}
+    .lollipop.two {top:60%;left:80%;animation-delay:2s;}
+    @keyframes spin {0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+
+    /* Candy Swirls */
+    .swirl {
+      position:absolute;width:60px;height:60px;border-radius:50%;
+      background:radial-gradient(circle,var(--mint) 40%,transparent 40%), conic-gradient(var(--pink),var(--peach),var(--lavender),var(--pink));
+      background-blend-mode:overlay;animation:bounce 4s ease-in-out infinite;
+    }
+    .swirl.one {top:10%;left:70%;animation-delay:1s;}
+    .swirl.two {top:70%;left:20%;animation-delay:3s;}
+    @keyframes bounce {0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);}}
+
+    /* Sparkles */
+    .sparkle {
+      position:absolute;width:8px;height:8px;background:#fff;border-radius:50%;opacity:0.8;
+      animation:twinkle 3s ease-in-out infinite alternate;
+    }
+    .sparkle:nth-child(1){top:20%;left:40%;animation-delay:0s;}
+    .sparkle:nth-child(2){top:35%;left:60%;animation-delay:1s;}
+    .sparkle:nth-child(3){top:55%;left:30%;animation-delay:2s;}
+    @keyframes twinkle {0%{opacity:0.3;transform:scale(1);}100%{opacity:1;transform:scale(1.5);}}
+
+    footer{margin-top:1.5rem;color:#555;font-size:.9rem;}
+  </style>
+</head>
+<body>
+  <div class="candyland">
+    <div class="lollipop one"></div>
+    <div class="lollipop two"></div>
+
+    <div class="swirl one"></div>
+    <div class="swirl two"></div>
+
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+    <header>
+      <h1>Candyland Carnival</h1>
+      <p class="lead">Step into a world of swirling sweets, colorful treats, and laughter that’s as bright as sugar sprinkles.</p>
+      <a href="#" class="btn">Taste the Fun</a>
+    </header>
+
+    <footer>Designed with candy swirls, lollipops, and sparkly magic for a sweet, playful carnival feel.</footer>
+  </div>
+</body>
+</html>
